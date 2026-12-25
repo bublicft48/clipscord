@@ -1,3 +1,4 @@
+window.process = window.process || { env: {}, platform: 'browser', version: '', nextTick: function(fn){ setTimeout(fn, 0); } };
 (function () {
   if (!String.prototype.replaceAll) {
     String.prototype.replaceAll = function (search, replacement) {
