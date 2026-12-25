@@ -521,7 +521,7 @@
 <script data-mob-defer="v54-electron-prompt.js"></script>
 <script data-mob-defer="v56-mobile-shell.js"></script>
 <script>
-    window.addEventListener('error', function (e) {
+    window.addEventListener('unhandledrejection', function (e) { window.dispatchEvent(new ErrorEvent('error', { message: String(e.reason && (e.reason.message || e.reason)) })); }); window.addEventListener('error', function (e) {
       var box = document.getElementById('v57ErrBox');
       if (!box) {
         box = document.createElement('div');
@@ -533,7 +533,7 @@
     });
   </script>
   <script type="module">
-    const base = 'https://gstatic.com' + '/firebasejs/10.12.2/';
+    const base = 'https://www.gstatic.com' + '/firebasejs/10.12.2/';
     const [appMod, authMod, dbMod] = await Promise.all([
       import(base + 'firebase-app.js'),
       import(base + 'firebase-auth.js'),
