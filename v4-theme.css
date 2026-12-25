@@ -1,0 +1,516 @@
+/* Component styling uses the shared palette from style.css. */
+@keyframes v4FadeUp {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes v4PopMenu {
+  from { opacity: 0; transform: scale(0.92) translateY(-4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.full-settings {
+  animation: v4FadeUp 0.24s var(--spring);
+}
+
+.settings-pane {
+  animation: v4FadeUp 0.22s var(--spring);
+}
+
+.settings-nav .channel:hover {
+  transform: translateX(4px);
+}
+
+.servers-bar {
+  width: 72px;
+  background: var(--bg-rail);
+  border-right: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.sidebar {
+  width: 252px;
+  background: var(--bg-side);
+  border-right: 1px solid var(--border);
+}
+
+.server-header,
+.top-bar {
+  height: 52px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.main-area > .top-bar > button:not(#chatSearchBtn):not(#v17PinsBtn):not(#v18MembersToggle) {
+  display: none !important;
+}
+
+.user-panel {
+  min-height: 64px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.members-sidebar,
+#membersSidebar {
+  background: var(--bg-side);
+  border-left: 1px solid var(--border);
+}
+
+.search-bar-input {
+  background: var(--bg-rail);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.channel,
+.channel-item,
+.dm-item {
+  border-radius: var(--radius-control);
+}
+
+.channel.active,
+.channel-item.active,
+.dm-item.active {
+  background: rgba(104, 120, 245, 0.16);
+  border: 1px solid rgba(104, 120, 245, 0.3);
+  color: var(--text-main);
+}
+
+.top-tab,
+.top-tab.active {
+  border-radius: var(--radius-control);
+}
+
+.messages-list {
+  gap: 8px;
+}
+
+.msg-item {
+  border-radius: var(--radius-control);
+}
+
+.msg-item:hover {
+  background: var(--bg-hover);
+}
+
+.msg-actions,
+.chat-input-box,
+.settings-card,
+.settings-pane,
+.profile-preview-card,
+.poll-card,
+.bot-card-item,
+.file-msg-card,
+.source-card,
+.boost-card,
+.v32-tier-card,
+#settingsModal > div,
+#settingsOverlay > div,
+#userCardModal.v7-profile-popover .modal-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.profile-preview-card {
+  overflow: visible;
+}
+
+.profile-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.profile-preview-card > div:not(.profile-banner),
+#userCardModal.v7-profile-popover .modal-box > div:last-child {
+  position: relative;
+  z-index: 4;
+}
+
+.profile-preview-card .avatar,
+#userCardModal.v7-profile-popover .avatar {
+  position: relative;
+  z-index: 4;
+}
+
+.v31-acc-banner,
+.v31-pop-banner {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.v31-acc-banner {
+  border-radius: 12px 12px 0 0;
+}
+
+#userCardModal.v7-profile-popover .modal-box {
+  overflow: visible !important;
+}
+
+.chat-input-box {
+  background: var(--bg-input);
+  padding: 8px 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.chat-input-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(104, 120, 245, 0.2);
+}
+
+#chatInput {
+  color: var(--text-main);
+  caret-color: var(--accent);
+}
+
+.modal-bg,
+#settingsModal,
+#settingsOverlay,
+#userCardModal.v7-profile-popover {
+  position: fixed;
+}
+
+.modal-box,
+#settingsModal > div,
+#settingsOverlay > div,
+#userCardModal.v7-profile-popover .modal-box,
+.v4-palette-box {
+  background: var(--bg-side);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.modal-title,
+.settings-pane h2 {
+  color: var(--text-main);
+  font-weight: 750;
+}
+
+.modal-input,
+.v4-settings-search,
+.modern-select {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-main);
+}
+
+.modal-input:focus,
+.v4-settings-search:focus,
+.modern-select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.call-btn,
+.upload-btn,
+.close-btn {
+  background: var(--accent);
+  border-radius: var(--radius-control);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.call-btn:hover,
+.upload-btn:hover,
+.close-btn:hover {
+  background: var(--bg-active);
+}
+
+.friend-row,
+.source-card,
+.settings-card,
+.boost-card,
+.v32-tier-card {
+  background: var(--bg-side);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.friend-row:hover,
+.source-card:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
+}
+
+.boost-card,
+.v32-tier-card {
+  padding: 16px;
+}
+
+body #v36CtxMenu,
+body #v4CtxMenu {
+  position: fixed;
+  z-index: 100000;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  color: var(--text-main);
+}
+
+body #v36CtxMenu button,
+.v4-ctx-item {
+  border-radius: 8px;
+  background: var(--bg-hover);
+  color: var(--text-main);
+}
+
+body #v36CtxMenu button:hover,
+.v4-ctx-item:hover {
+  background: var(--bg-active);
+}
+
+#v4PaletteModal {
+  position: fixed;
+  background: rgba(8, 10, 14, 0.78);
+}
+
+#clipsBotPlayerBox {
+  position: fixed !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--text-main) !important;
+}
+
+body #clipsBotPlayerBox .v14-icon {
+  border-radius: 8px;
+  background: var(--bg-hover);
+  color: var(--text-sub);
+}
+
+body #clipsBotPlayerBox .v14-icon:hover {
+  background: var(--bg-active);
+  color: var(--text-main);
+}
+
+body #clipsBotPlayerBox {
+  background: var(--bg-panel) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--text-main) !important;
+}
+
+body #clipsBotPlayerBox .v14-title {
+  color: var(--text-main);
+}
+
+body #clipsBotPlayerBox .v14-sub {
+  color: var(--accent);
+}
+
+body .v32-tier-card {
+  background: var(--bg-side);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+body .v32-tier-card.v32-plus {
+  background: var(--bg-panel);
+  border-color: var(--accent);
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+.channel:focus-visible,
+.channel-item:focus-visible,
+.dm-item:focus-visible,
+.friend-row:focus-visible,
+.member-item:focus-visible,
+.chat-input-box:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.member-item:active {
+  background: var(--bg-active);
+  transform: scale(0.98);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+#v4CtxMenu {
+  display: none;
+  min-width: 215px;
+  padding: 6px;
+  animation: v4PopMenu 0.14s var(--spring);
+}
+
+.v4-ctx-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.v4-ctx-item.danger {
+  color: #f87171;
+}
+
+#v4PaletteModal {
+  display: none;
+  inset: 0;
+  z-index: 9992;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+}
+
+.v4-palette-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 520px;
+  max-width: 92vw;
+  padding: 14px;
+  animation: v4PopMenu 0.18s var(--spring);
+}
+
+.v4-settings-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.18s var(--spring);
+}
+
+.v4-settings-profile:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+.v4-settings-search {
+  width: 100%;
+  padding: 8px 11px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+
+#voiceCardsGrid.v4-stage-mode {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  height: 100% !important;
+  gap: 10px !important;
+  overflow: hidden !important;
+}
+
+#v4StageFocusSlot {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 0;
+}
+
+#v4StageFocusSlot .user-card {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  border-radius: 12px !important;
+  background: var(--bg-rail) !important;
+}
+
+#v4StageFocusSlot .user-card video {
+  object-fit: contain !important;
+  background: #000 !important;
+}
+
+#v4StageDockRow {
+  display: flex;
+  flex: 0 0 104px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 6px;
+}
+
+#v4StageDockRow .user-card {
+  width: 148px !important;
+  height: 94px !important;
+  min-width: 136px !important;
+  border-radius: 12px !important;
+}
+
+#v4StageDockRow .big-avatar {
+  width: 42px !important;
+  height: 42px !important;
+  font-size: 17px !important;
+}
+
+.v4-ctx-reacts {
+  display: flex;
+  justify-content: space-around;
+  padding: 4px 2px 6px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.v4-ctx-reacts span {
+  padding: 3px 5px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.v4-ctx-reacts span:hover {
+  transform: scale(1.12);
+  background: var(--bg-hover);
+}
+
+.call-popup {
+  pointer-events: auto !important;
+  z-index: 9994 !important;
+}
+
+body.bg-idle-mode *,
+body.bg-idle-mode *::before,
+body.bg-idle-mode *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+.nick-fx-rainbow,
+.nick-fx-chrome,
+.nick-fx-gold,
+.nick-fx-neon {
+  animation-duration: 8s !important;
+}

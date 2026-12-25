@@ -1,0 +1,23 @@
+.v19-embed {
+  margin-top: 6px; max-width: 400px; padding: 8px 11px;
+  background: #17181f; border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid #5865f2; border-radius: 6px;
+  display: flex; flex-direction: column; gap: 2px; cursor: pointer;
+}
+.v19-embed:hover { background: #1d1f28; }
+.v19-embed-host { font-size: 11px; color: #9ca3af; font-weight: 600; }
+.v19-embed-url {
+  font-size: 12.5px; color: #58a6ff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.v19-dev-box {
+  margin-top: 12px; padding: 14px; border-radius: 12px;
+  background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-direction: column; gap: 9px;
+}
+.v19-meter-track {
+  height: 8px; border-radius: 99px; background: #121318; overflow: hidden;
+}
+#v19MeterFill {
+  height: 100%; width: 0%; background: linear-gradient(90deg, #23a559, #f0b232, #da373c);
+}

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1e1f22">
+  <title>Clipscord</title>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="v4-theme.css">
+<link rel="stylesheet" href="v5-profile.css"><link rel="stylesheet" href="v6-account.css"><link rel="stylesheet" href="v6-msg-bar.css"><link rel="stylesheet" href="v7-discord.css"><link rel="stylesheet" href="v9-features.css"><link rel="stylesheet" href="v12-pro.css"><link rel="stylesheet" href="v13-gif.css"><link rel="stylesheet" href="v14-bot-player.css"><link rel="stylesheet" href="v16-toolkit.css"><link rel="stylesheet" href="v17-discord-native.css"><link rel="stylesheet" href="v18-discord-ux.css"><link rel="stylesheet" href="v19-discord-media.css"><link rel="stylesheet" href="v20-force-update.css"><link rel="stylesheet" href="v25-mini-pack.css"><link rel="stylesheet" href="v26-dedupe-ui.css"><link rel="stylesheet" href="v28-winter.css">
+<link rel="stylesheet" href="v29-xmas-avatars.css">
+<link rel="stylesheet" href="v30-splash-fx.css">
+<link rel="stylesheet" href="v31-winter-fx.css">
+<link rel="stylesheet" href="v32-donate-tiers.css">
+<link rel="stylesheet" href="v34-xmas-fun.css">
+<link rel="stylesheet" href="v36-core-fixes.css">
+<link rel="stylesheet" href="v56-mobile-shell.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body data-theme="dark">
+  <div id="splashScreen" class="overlay-screen">
+    <main class="v30-splash-content">
+      <div class="v30-splash-scene">
+        <div class="v30-orbit v30-orbit-outer" aria-hidden="true"></div>
+        <div class="v30-orbit v30-orbit-inner" aria-hidden="true"></div>
+        <span class="v30-ripple v30-ripple-one" aria-hidden="true"></span>
+        <span class="v30-ripple v30-ripple-two" aria-hidden="true"></span>
+        <div class="v30-splash-core">
+          <img class="v30-splash-logo" src="icon.ico" alt="Логотип Clipscord">
+        </div>
+      </div>
+      <h1 class="v30-splash-brand">Clipscord</h1>
+      <p class="v30-splash-status" id="v30SplashStatus" aria-live="polite">
+        <span class="v30-status-text">Підключаємо голосові канали</span>
+        <span class="v30-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      </p>
+      <div class="v30-splash-progress" role="progressbar" aria-label="Завантаження">
+        <span></span>
+      </div>
+    </main>
+  </div>
+  <div id="authScreen" class="overlay-screen" style="display:none;">
+    <div class="auth-card">
+      <img src="icon.ico" style="width:54px;height:54px;border-radius:14px;margin-bottom:10px;">
+      <h2 id="authTitle" style="margin:0 0 6px 0;">З поверненням!</h2>
+      <div id="authSub" style="font-size:13px;color:#b5bac1;margin-bottom:16px;">Увійдіть у свій хмарний акаунт Clipscord</div>
+      <div class="field-label" style="text-align:left;">НІКНЕЙМ (ЛОГІН)</div>
+      <input type="text" id="authLoginInput" class="modal-input" placeholder="Введи свій нікнейм">
+      <div class="field-label" style="text-align:left;">ПАРОЛЬ (МІН. 6 СИМВОЛІВ)</div>
+      <input type="password" id="authPassInput" class="modal-input" placeholder="Введи пароль" onkeydown="if(event.key==='Enter') submitAuth()">
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#b5bac1;margin:8px 0 14px 0;cursor:pointer;">
+        <input type="checkbox" id="rememberMeCheck" checked> Запам'ятати мене на цьому пристрої
+      </label>
+      <button class="call-btn" id="authSubmitBtn" onclick="submitAuth()">Увійти</button>
+      <div style="font-size:13px;color:#b5bac1;margin-top:12px;">
+        <span id="authSwitchText">Потрібен обліковий запис?</span>
+        <a href="#" onclick="toggleAuthMode()" id="authSwitchLink" style="color:#00a8fc;text-decoration:none;font-weight:600;">Зареєструватися</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="incomingCallBanner" class="call-popup" style="display:none;">
+    <div class="avatar" id="callerAvatar" style="width:48px;height:48px;font-size:20px;">?</div>
+    <div style="font-weight:700;font-size:16px;" id="callerName">Друг</div>
+    <div style="font-size:12px;color:#b5bac1;" id="callerSub">Вхідний дзвінок...</div>
+    <div style="display:flex;gap:12px;margin-top:8px;">
+      <button class="ctrl-btn active" onclick="acceptIncomingCall()" title="Прийняти">📞</button>
+      <button class="ctrl-btn hangup" onclick="declineIncomingCall()" title="Відхилити">📵</button>
+    </div>
+  </div>
+
+  <div id="appShell" style="display:none;width:100%;height:100%;">
+    <div class="servers-bar">
+      <div class="server-icon active" id="homeServerBtn" onclick="openHomeView()" title="Особисті повідомлення та Друзі"><img src="icon.ico" alt="Home"></div>
+      <div class="server-divider"></div>
+      <div id="serversList" style="display:flex;flex-direction:column;gap:10px;align-items:center;"></div>
+      <div class="server-icon add-srv-btn" onclick="openServerModal()" title="Додати сервер">➕</div>
+    </div>
+
+    <div class="sidebar">
+      <div id="homeSidebarContent" style="display:flex;flex-direction:column;flex:1;overflow-y:auto;">
+        <div class="server-header">
+          <input type="text" class="search-bar-input" placeholder="Знайдіть або розпочніть бесіду" onclick="openHomeView()">
+        </div>
+        <div style="padding:8px;">
+          <div class="channel active" id="nav-friends" onclick="openHomeView()">👥 Друзі</div><div class="channel" id="nav-bots" onclick="openBotsModal()" style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;"><span>🤖 Боти</span><span style="font-size:10px;background:#5865f2;color:#fff;padding:2px 6px;border-radius:99px;font-weight:800;">NEW</span></div><div class="channel boost-nav-btn" id="nav-boost" onclick="openBoostStore()" style="margin-top:4px;"><span>⚡ ClipsBoost / Turbo</span><span style="font-size:10px;background:rgba(0,0,0,0.35);padding:2px 6px;border-radius:99px;">50₴+</span></div>
+        </div>
+        <div class="category" style="display:flex;justify-content:space-between;padding-right:12px;">
+          <span>ПРИВАТНІ ПОВІДОМЛЕННЯ</span>
+          <span onclick="switchFriendsTab('add')" style="cursor:pointer;color:#fff;font-size:16px;" title="Додати друга">+</span>
+        </div>
+        <div id="dmFriendsList" style="padding:0 8px;"></div>
+      </div>
+
+      <div id="serverSidebarContent" style="display:none;flex-direction:column;flex:1;overflow-y:auto;">
+      <div id="serverBannerStrip" class="srv-banner-strip" style="display:none;"></div>
+        <div class="server-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <span id="currentServerName" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Сервер</span>
+          <div style="display:flex;gap:4px;">
+            <button class="mini-btn" onclick="copyInviteCode()" id="inviteCopyBtn" title="Скопіювати код запрошення">🔗</button>
+            <button class="mini-btn" onclick="openServerSettings()" title="Налаштування сервера">⚙️</button>
+          </div>
+        </div>
+        <div style="padding:8px;flex:1;overflow-y:auto;">
+          <div class="category" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>ТЕКСТОВІ КАНАЛИ</span>
+            <span onclick="createNewChannel('text')" style="cursor:pointer;font-size:16px;color:#fff;">+</span>
+          </div>
+          <div id="textChannelsContainer"></div>
+          <div class="category" style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+            <span>ГОЛОСОВІ КАНАЛИ</span>
+            <span onclick="createNewChannel('voice')" style="cursor:pointer;font-size:16px;color:#fff;">+</span>
+          </div>
+          <div id="voiceChannelsContainer"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="voice-status-bar" id="voiceBar">
+          <div>
+            <div style="color:#23a559;font-weight:700;font-size:12px;">📶 Голосовий зв'язок підключено</div>
+            <div style="font-size:11px;color:#b5bac1;"><span id="voiceChannelLabel">Канал</span></div>
+          </div>
+          <button class="disconnect-mini" onclick="leaveVoice()" title="Відключитися">📞</button>
+        </div>
+
+        <div class="status-menu" id="statusPickerMenu" style="display:none;">
+          <div class="status-opt" onclick="setPresenceState('online')">🟢 У мережі</div>
+          <div class="status-opt" onclick="setPresenceState('idle')">🌙 Неактивний</div>
+          <div class="status-opt" onclick="setPresenceState('dnd')">⛔ Не турбувати</div>
+          <div class="status-opt" onclick="setPresenceState('offline')">⚫ Невидимий</div>
+        </div>
+
+        <div class="user-panel">
+          <div class="user-info" onclick="toggleStatusMenu()" style="cursor:pointer;" title="Змінити статус">
+            <div class="ava-wrap">
+              <div class="avatar" id="miniAvatar">U</div>
+              <span class="status-dot online" id="miniStatusDot"></span>
+            </div>
+            <div style="overflow:hidden;">
+              <div style="font-size:14px;font-weight:600;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;" id="displayName">User</div>
+              <div class="status" id="customStatusDisplay">У мережі</div>
+            </div>
+          </div>
+          <div class="mini-controls">
+            <button class="mini-btn" id="sideMicBtn" onclick="toggleMic()" title="Мікрофон"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></button>
+            <button class="mini-btn" id="deafenBtn" onclick="toggleDeafen()" title="Вимкнути звук"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></button>
+            <button class="mini-btn" onclick="openSettings()" title="Налаштування"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="main-area">
+      <div class="top-bar">
+        <span id="topTitle">👥 Друзі</span>
+        <div id="friendsTopTabs" class="top-tabs">
+          <button class="top-tab active" id="ftab-online" onclick="switchFriendsTab('online')">У мережі</button>
+          <button class="top-tab" id="ftab-all" onclick="switchFriendsTab('all')">Усі</button>
+          <button class="top-tab" id="ftab-pending" onclick="switchFriendsTab('pending')">Очікують <span id="pendingBadge" class="badge-pill" style="display:none;">0</span></button>
+          <button class="top-tab add-green" id="ftab-add" onclick="switchFriendsTab('add')">Додати в друзі</button>
+        </div>
+        <input type="text" id="chatSearchInp" placeholder="🔍 Пошук..." oninput="filterChatMessages(this.value)" style="display:none;background:var(--bg-rail);border:1px solid var(--border);border-radius:8px;padding:4px 10px;color:var(--text-main);font-size:12px;width:150px;"><button id="chatSearchBtn" class="mini-btn" onclick="toggleChatSearch()" title="Пошук у чаті" style="display:none;">🔍</button><div id="dmCallActions" style="display:none;margin-left:auto;gap:8px;align-items:center;">
+          <button class="mini-btn" onclick="startDirectCall(false)" title="Голосовий дзвінок"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+          <button class="mini-btn" onclick="startDirectCall(true)" title="Відеодзвінок"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg></button>
+        </div>
+        <span id="connBadge" style="font-size:12px;color:#b5bac1;margin-left:auto;"></span>
+      </div>
+
+      <div id="friendsScreen" style="display:flex;flex:1;flex-direction:column;padding:20px;gap:14px;overflow-y:auto;">
+        <div id="addFriendBox" style="display:none;flex-direction:column;gap:8px;background:#2b2d31;padding:16px;border-radius:10px;">
+          <div style="font-weight:700;font-size:15px;">ДОДАТИ В ДРУЗІ</div>
+          <div style="font-size:13px;color:#b5bac1;">Ви можете додати друга за його нікнеймом у Clipscord.</div>
+          <div style="display:flex;gap:10px;margin-top:4px;">
+            <input type="text" id="addFriendInput" class="modal-input" style="margin:0;flex:1;" placeholder="Введи нікнейм друга..." onkeydown="if(event.key==='Enter') sendFriendRequest()">
+            <button class="call-btn" style="width:auto;padding:0 18px;margin:0;" onclick="sendFriendRequest()">Надіслати запит</button>
+          </div>
+        </div>
+        <div class="category" style="margin:0;" id="friendsListHeader">У МЕРЕЖІ — 0</div>
+        <div id="friendsListContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <div id="chatScreen" style="display:none;">
+        <div id="pinnedMsgBanner" style="display:none;background:var(--bg-side);border-bottom:1px solid var(--border);padding:8px 16px;font-size:12px;align-items:center;justify-content:space-between;gap:10px;"><span id="pinnedMsgText" style="color:var(--text-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📌 Закріплене повідомлення</span><button class="mini-btn" style="width:24px;height:24px;font-size:11px;" onclick="unpinChatMessage()" title="Відкріпити">✕</button></div><div class="messages-list" id="messagesList"></div>
+        <div id="typingIndicator" class="typing-bar" style="display:none;"></div>
+        <div id="replyPreviewBar" class="reply-bar" style="display:none;">
+          <span id="replyPreviewText">Відповідь...</span>
+          <span onclick="cancelReply()" style="cursor:pointer;">✕</span>
+        </div>
+        <div class="emoji-picker" id="emojiPicker">
+          <span onclick="addEmoji('😂')">😂</span><span onclick="addEmoji('🔥')">🔥</span><span onclick="addEmoji('❤️')">❤️</span>
+          <span onclick="addEmoji('👍')">👍</span><span onclick="addEmoji('😭')">😭</span><span onclick="addEmoji('💀')">💀</span>
+          <span onclick="addEmoji('🎉')">🎉</span><span onclick="addEmoji('😎')">😎</span><span onclick="addEmoji('🤝')">🤝</span>
+        </div>
+        <div id="mentionAutocomplete" style="display:none;position:absolute;bottom:64px;left:18px;width:240px;background:var(--bg-side);border:1px solid var(--border);border-radius:10px;padding:6px;z-index:85;box-shadow:0 8px 24px rgba(0,0,0,0.5);flex-direction:column;gap:4px;"></div><div id="attachPreviewBar" class="attach-preview-bar"><div id="attachChipContent" class="attach-chip"></div></div><div class="chat-input-box">
+          <input type="file" id="imgInput"  style="display:none;" onchange="sendImage(event)">
+          <button class="chat-tool-btn" onclick="document.getElementById('imgInput').click()" title="Прикріпити файл або фото"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></button>
+          <input type="text" id="chatInput" placeholder="Написати повідомлення..." oninput="handleTypingInput()" onkeydown="if(event.key==='Enter') sendMessage()">
+                    <button class="chat-tool-btn" onclick="toggleGifPicker()" title="Надіслати GIF" style="font-size:11px;font-weight:800;letter-spacing:0.5px;">GIF</button>
+          <div id="gifPicker" style="display:none;position:absolute;bottom:64px;right:18px;width:320px;background:var(--bg-side);border:1px solid var(--border);border-radius:12px;padding:10px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,0.5);flex-direction:column;gap:8px;">
+            <input type="text" id="gifSearchInput" class="modal-input" placeholder="🔍 Пошук GIF або встав посилання .gif..." oninput="filterGifs(this.value)" onkeydown="if(event.key==='Enter') sendCustomGifUrl(this.value)" style="padding:7px 10px;font-size:12px;">
+            <div id="gifGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:220px;overflow-y:auto;"></div>
+          </div>
+          <button class="chat-tool-btn" onclick="createChatPoll()" title="Створити опитування"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></button><button class="chat-tool-btn" id="voiceNoteBtn" onclick="toggleVoiceMessageRecord()" title="Записати голосове повідомлення"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></button><button class="chat-tool-btn" onclick="toggleEmoji()" title="Емодзі"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
+        </div>
+      </div>
+
+      <div id="voiceScreen" style="display:none;">
+        <div class="stage">
+          <div id="watchTogetherBox" style="display:none;flex-direction:column;background:#000;border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:8px;max-height:56%;flex:1;"><div style="display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:var(--bg-side);font-size:12px;font-weight:700;"><span id="wtTitle">📺 Watch Together (YouTube)</span><button class="mini-btn" style="background:#da373c;color:#fff;width:24px;height:24px;" onclick="stopWatchTogether()">✕</button></div><iframe id="wtFrame" src="" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:260px;border:none;flex:1;" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div><div id="screenInviteBanner" style="display:none;background:var(--bg-side);border:1px solid var(--border);border-radius:10px;padding:10px 14px;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;"><span id="screenInviteText" style="font-size:13px;font-weight:600;">🖥️ Демка</span><button id="watchScreenBtn" class="call-btn" style="width:auto;padding:6px 14px;margin:0;background:#23a559;" onclick="toggleWatchScreen()">👁️ Дивитися демку</button></div><div class="screen-wrapper" id="screenWrapper" style="display:none;" onclick="toggleFullscreenEl(this)">
+            <video id="screenVideo" autoplay playsinline></video>
+            <div class="screen-controls-bar" onclick="event.stopPropagation()">
+              <span style="font-size:12px;">🔊 Демка:</span>
+              <input type="range" id="screenVolSlider" min="0" max="2" step="0.1" value="1" style="width:75px;accent-color:#23a559;" oninput="changeScreenVolume()">
+              <button class="fs-badge" onclick="toggleFullscreenEl(document.getElementById('screenWrapper'))">⛶ На весь екран</button><button class="fs-badge" style="background:#da373c;" onclick="stopWatchingScreen()">✕ Не дивитися</button>
+            </div>
+          </div>
+          <div class="cards" id="voiceCardsGrid">
+            <div class="user-card" id="myCard" onclick="if(isCamOn) toggleFullscreenEl(this)">
+              <video id="myCamVideo" class="cam-video" autoplay muted playsinline></video>
+              <div class="big-avatar" id="bigAvatar">U</div>
+              <div class="card-label"><span id="cardName">User</span><span id="myCardMuteIcon" style="display:none;color:#da373c;">🔇</span></div>
+            </div>
+            <div id="remoteCardsContainer" style="display:contents;"></div>
+          </div>
+        </div>
+        <div class="soundpad-bar" id="soundpadBar">
+          <button class="sp-btn" onclick="playMeme('bruh')">💀 Bruh</button>
+          <button class="sp-btn" onclick="playMeme('airhorn')">📯 Горн</button>
+          <button class="sp-btn" onclick="playMeme('win')">🏆 Перемога</button>
+          <button class="sp-btn" onclick="playMeme('sad')">🎻 Сумно</button>
+          <div id="customSoundpadList" style="display:contents;"></div><input type="file" id="customSoundInput" accept="audio/*" style="display:none;" onchange="uploadCustomSound(event)"><button class="sp-btn" style="background:#23a559;color:#fff;" onclick="document.getElementById('customSoundInput').click()" title="Додати свій звук MP3/WAV">➕ Свій звук</button><button class="sp-btn" id="spMuteBtn" onclick="toggleSoundpadMute()" title="Заглушити звуки панелі від друзів">🔔 Звук: ВКЛ</button>
+        </div>
+        <div class="controls">
+          <button class="ctrl-btn" id="micBtn" onclick="toggleMic()" title="Мікрофон">🎤</button>
+          <button class="ctrl-btn" id="camBtn" onclick="toggleCamera()" title="Вебкамера"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg></button>
+          <button class="ctrl-btn" id="screenBtn" onclick="openScreenPicker()" title="Трансляція екрана"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></button>
+          <button class="ctrl-btn" id="wtBtn" onclick="startWatchTogether()" title="Watch Together"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></button><button class="ctrl-btn" id="spToggleBtn" onclick="toggleSoundpad()" title="Soundpad"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+          <button class="ctrl-btn hangup" onclick="leaveVoice()" title="Відключитися"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="members-sidebar" id="membersSidebar" style="display:none;">
+      <div class="members-title">УЧАСНИКИ — <span id="onlineCount">1</span></div>
+      <div id="serverMembersList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+  <div id="settingsOverlay" class="full-settings" style="display:none;">
+    <div class="settings-nav">
+      <div class="category">НАЛАШТУВНЯ КОРИСТУВАЧА</div>
+      <div class="channel active" id="stab-account" onclick="switchSettingsTab('account')">👤 Мій обліковий запис</div>
+      <div class="channel" id="nav-bots" onclick="openBotsModal()" style="margin-top:4px;display:flex;justify-content:space-between;align-items:center;"><span>🤖 Боти</span><span style="font-size:10px;background:#5865f2;color:#fff;padding:2px 6px;border-radius:99px;font-weight:800;">NEW</span></div><div class="channel boost-nav-btn" id="stab-boost" onclick="switchSettingsTab('boost')">⚡ ClipsBoost / Turbo</div><div class="channel" id="stab-appearance" onclick="switchSettingsTab('appearance')">🎨 Зовнішній вигляд і теми</div>
+      <div class="channel" id="stab-voice" onclick="switchSettingsTab('voice')">🎙️ Голос та відео</div>
+      <div class="channel" id="stab-updates" onclick="switchSettingsTab('updates')">🔄 Оновлення клієнта</div>
+      <div class="server-divider" style="width:100%;margin:10px 0;"></div>
+      <div class="channel" style="color:#da373c;" onclick="logoutAccount()">🚪 Вийти з акаунту</div>
+    </div>
+    <div class="settings-content">
+      <button class="esc-btn" onclick="closeSettings()">✕ ESC</button>
+      <div id="spane-account" class="settings-pane">
+        <h2>Мій обліковий запис</h2>
+        <div class="profile-preview-card">
+          <div id="previewBanner" class="profile-banner"></div>
+          <div style="padding:14px 18px;display:flex;align-items:center;gap:14px;">
+            <div class="avatar" id="previewAva" style="width:64px;height:64px;font-size:24px;margin-top:-38px;border:4px solid #2b2d31;">U</div>
+            <div>
+              <div style="font-size:18px;font-weight:700;" id="previewNick">User</div>
+              <div style="font-size:12px;color:#b5bac1;">У Clipscord з: <b id="regDateLabel">---</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="field-label">НІКНЕЙМ</div>
+        <input type="text" class="modal-input" id="nickInput">
+        <div class="field-label">КОРИСТУВАЦЬКИЙ СТАТУС</div>
+        <input type="text" class="modal-input" id="statusInput" placeholder="Наприклад: Чілю в мережі">
+        <div class="field-label">ПРО СЕБЕ</div>
+        <input type="text" class="modal-input" id="bioInput" placeholder="Розкажи трохи про себе...">
+        <div class="field-label">КОЛІР БАНЕРА ПРОФІЛЮ</div>
+        <input type="color" id="bannerColorInput" value="#5865f2" style="width:100%;height:38px;border:none;border-radius:6px;cursor:pointer;"><div class="field-label">GIF-БАНЕР ПРОФІЛЮ (🚀 CLIPSTURBO)</div><input type="text" class="modal-input" id="bannerGifInput" placeholder="Вставте посилання .gif (тільки для ClipsTurbo)">
+        <input type="file" id="avaInput"  style="display:none;" onchange="uploadAvatar(event)">
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <button class="upload-btn" onclick="document.getElementById('avaInput').click()">🖼️ Змінити аватарку</button>
+          <button class="call-btn" style="background:#23a559;" onclick="saveProfileSettings()">💾 Зберегти зміни</button>
+        </div>
+      </div>
+
+      <div id="spane-boost" class="settings-pane" style="display:none;"><h2>⚡ ClipsBoost & 🚀 ClipsTurbo</h2><div class="boost-tier-grid"><div class="boost-card boost-50"><div style="font-size:17px;font-weight:800;">⚡ ClipsBoost — 50 грн</div><div style="font-size:12px;color:var(--text-sub);">• Золотий, Неоновий та Градієнтний нік<br>• Анімована рамка аватара + бейдж ⚡<br>• Демка 1080p 30 FPS + файли до 50 МБ</div><button class="call-btn" style="background:var(--boost-grad);" onclick="openDonatelloDonate('boost')">⚡ Купити за 50 грн</button></div><div class="boost-card turbo-100"><div style="font-size:17px;font-weight:800;">🚀 ClipsTurbo — 100 грн</div><div style="font-size:12px;color:var(--text-sub);">• <b>Райдужний RGB</b> та <b>Рідкий Хром</b> нік<br>• Свій подвійний градієнт + GIF-аватарка<br>• <b>Демка 1080p 60 FPS</b> + файли до 150 МБ</div><button class="call-btn" style="background:var(--turbo-grad);" onclick="openDonatelloDonate('turbo')">🚀 Купити за 100 грн</button></div></div><div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-rail);border:1px solid var(--border);border-radius:12px;padding:12px 14px;gap:10px;margin-top:4px;"><div style="font-size:12px;color:var(--text-sub);">Вкажіть <b>ваш нікнейм у Clipscord</b> у полі «Ім'я» на Donatello, після оплати натисніть кнопку праворуч:</div><button id="verifyDonateBtn" class="call-btn" style="width:auto;margin:0;background:#23a559;white-space:nowrap;" onclick="verifyDonatelloPayment()">🔄 Перевірити оплату</button></div><div class="settings-card"><div class="field-label">НАЛАШТУВАННЯ ЕФЕКТІВ (СТАТУС: <span id="myBoostStatusLabel">БАЗОВИЙ</span>)</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><select id="boostNickStyleSelect" class="modern-select" onchange="previewBoostStyle()"><option value="none">Звичайний нік</option><option value="gold">✨ Золото (50₴)</option><option value="neon">💎 Неон (50₴)</option><option value="rainbow">🌈 Райдуга RGB (100₴)</option><option value="chrome">🪩 Рідкий Хром (100₴)</option><option value="custom">🎨 Свій градієнт (100₴)</option></select><select id="boostFrameSelect" class="modern-select"><option value="none">Без рамки аватара</option><option value="neon">💠 Неонова рамка (50₴)</option><option value="gold">👑 Золота аура (50₴)</option><option value="rainbow">🌈 Райдужний пульс (100₴)</option></select></div><div style="display:flex;gap:10px;align-items:center;"><input type="color" id="boostColor1" value="#ff73fa"><input type="color" id="boostColor2" value="#00d4ff"><span style="font-size:13px;">Прев'ю: <b id="boostNickPreview">User</b></span><button class="call-btn" style="width:auto;margin-left:auto;background:#23a559;" onclick="saveMyBoostStyle()">💾 Зберегти</button></div></div><div id="boostAdminBox" class="settings-card" style="display:none;border-color:#f0b232;"><div class="field-label" style="color:#f0b232;">👑 АДМІН: ПОСИЛАННЯ DONATELLO ТА ВИДАЧА ПІДПИСКИ</div><div style="display:flex;gap:8px;"><input type="text" id="donatelloUrlInput" class="modal-input" style="flex:1;" placeholder="Посилання на ваш Donatello"><button class="call-btn" style="width:auto;" onclick="saveDonatelloUrl()">Зберегти</button></div><div style="display:flex;gap:8px;"><select id="adminTargetUserSelect" class="modern-select" style="flex:1;"></select><select id="adminTierSelect" class="modern-select"><option value="boost">⚡ Boost (50₴)</option><option value="turbo">🚀 Turbo (100₴)</option><option value="none">❌ Зняти</option></select><button class="call-btn" style="width:auto;background:#23a559;" onclick="adminGrantBoost()">Видати</button></div></div></div><div id="spane-appearance" class="settings-pane" style="display:none;">
+        <h2>Зовнішній вигляд і теми</h2>
+        <div class="field-label">ТЕМА ОФОРМЛЕННЯ</div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;">
+          <button class="upload-btn" onclick="applyTheme('dark')">🌑 Класична темна</button>
+          <button class="upload-btn" onclick="applyTheme('amoled')">🖤 AMOLED Чорна</button>
+          <button class="upload-btn" onclick="applyTheme('neon')">💜 Неонова ніч</button>
+          <button class="upload-btn" onclick="applyTheme('light')">☀️ Світла тема</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:12px;cursor:pointer;">
+          <input type="checkbox" id="animToggleCheck" checked onchange="toggleAnimations(this.checked)"> Плавні анімації інтерфейсу та вікон
+        </label>
+      </div>
+
+      <div id="spane-voice" class="settings-pane" style="display:none;">
+        <h2>Голос та відео</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <div class="field-label">ПРИСТРІЙ ВВЕДЕННЯ (МІКРОФОН)</div>
+            <select id="micDeviceSelect" class="modern-select" style="width:100%;margin-top:4px;" onchange="saveAudioVideoPrefs()"></select>
+          </div>
+          <div>
+            <div class="field-label">ПРИСТРІЙ ВИВЕДЕННЯ (НАВУШНИКИ)</div>
+            <select id="speakerDeviceSelect" class="modern-select" style="width:100%;margin-top:4px;" onchange="saveAudioVideoPrefs()"></select>
+          </div>
+        </div>
+
+        <div class="field-label">ГУЧНІСТЬ СПІВРОЗМОВНИКІВ (<span id="volVal">100%</span>)</div>
+        <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.05" value="1" oninput="changeVolume()">
+
+        <div class="field-label">ПОРІГ ЧУТЛИВОСТІ МІКРОФОНА (<span id="gateVal">15%</span>)</div>
+        <input type="range" class="vol-slider" id="micGateSlider" min="0" max="80" step="1" value="15" oninput="saveAudioVideoPrefs()">
+        <div style="background:var(--bg-rail);height:10px;border-radius:6px;overflow:hidden;position:relative;margin-top:4px;">
+          <div id="micTestLevelBar" style="height:100%;width:0%;background:#23a559;transition:width 0.06s;"></div>
+        </div>
+        <button class="upload-btn" id="micTestBtn" style="width:auto;margin-top:6px;" onclick="toggleMicTest()">🎙️ Перевірити мікрофон</button>
+
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer;">
+          <input type="checkbox" id="noiseSuppCheck" checked onchange="saveAudioVideoPrefs()"> Апаратне шумозаглушення та ехоподавлення
+        </label>
+
+        <div style="border-top:1px solid var(--border);margin:10px 0;"></div>
+        <div id="pcKeybindSection"><div class="field-label">БІНД МІКРОФОНА (ПК)</div><div style="display:flex;gap:8px;margin:4px 0 10px 0;"><button id="micBindBtn" class="upload-btn" style="width:auto;margin:0;font-weight:700;" onclick="startRecordingMicBind()">⌨️ Клавіша: F4</button><button class="mini-btn" onclick="clearMicBind()">✕</button></div></div><div class="field-label">ВЕБКАМЕРА</div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <select id="camDeviceSelect" class="modern-select" style="flex:1;margin:0;" onchange="saveAudioVideoPrefs()"></select>
+          <button class="upload-btn" id="camTestBtn" style="width:auto;margin:0;" onclick="toggleCamTest()">📹 Перевірити відео</button>
+        </div>
+        <video id="camTestPreview" autoplay muted playsinline style="display:none;width:280px;height:160px;border-radius:10px;background:#000;object-fit:cover;margin-top:8px;"></video>
+      </div>
+
+
+      <div id="spane-updates" class="settings-pane" style="display:none;">
+        <h2>Оновлення Clipscord</h2>
+        <p style="color:#b5bac1;font-size:14px;">Натисніть кнопку нижче, щоб перевірити наявність нової версії на GitHub.</p>
+        <button class="call-btn" style="width:auto;padding:10px 20px;" onclick="manualCheckUpdates()">🔄 Перевірити оновлення зараз</button>
+        <div id="updateStatusBox" style="margin-top:12px;font-size:14px;font-weight:600;color:#23a559;"></div>
+        <button id="installUpdateBtn" class="call-btn" style="display:none;background:#23a559;margin-top:10px;width:auto;padding:10px 20px;" onclick="installUpdateNow()">🚀 Перезапустити та встановити оновлення</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="userCardModal" onclick="if(event.target===this) closeUserCardModal()">
+    <div class="modal-box" style="padding:0;overflow:hidden;width:340px;">
+      <div id="ucBanner" class="profile-banner" style="height:80px;"></div>
+      <div style="padding:14px 18px 18px 18px;">
+        <div class="avatar" id="ucAvatar" style="width:68px;height:68px;font-size:26px;margin-top:-48px;border:4px solid #313338;">?</div>
+        <div style="font-size:18px;font-weight:700;margin-top:8px;" id="ucNick">User</div>
+        <div id="ucBadgesRow" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;"></div><div style="font-size:12px;color:#23a559;margin-top:2px;" id="ucStatus">У мережі</div>
+        <div style="border-top:1px solid #3f4147;margin:12px 0;"></div>
+        <div class="field-label">ПРО СЕБЕ</div>
+        <div style="font-size:13px;color:#dbdee1;margin:4px 0 10px 0;" id="ucBio">Немає опису</div>
+        <div class="field-label">У CLIPSCORD З</div>
+        <div style="font-size:13px;color:#b5bac1;margin-top:4px;" id="ucRegDate">---</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="serverModal">
+    <div class="modal-box">
+      <div class="modal-title">Додати сервер</div>
+      <div class="field-label">Створити свій сервер</div>
+      <input type="text" class="modal-input" id="newServerNameInput" placeholder="Назва твого сервера">
+      <button class="call-btn" style="margin-top:0;" onclick="createServer()">✨ Створити сервер</button>
+      <div style="border-top:1px solid #3f4147;margin:8px 0;"></div>
+      <div class="field-label">Приєднатися за кодом запрошення</div>
+      <input type="text" class="modal-input" id="joinServerCodeInput" placeholder="Встав код (напр. SRV-8492)">
+      <button class="upload-btn" style="background:#23a559;" onclick="joinServerByCode()">🚀 Приєднатися</button>
+      <button class="close-btn" style="background:#4e5058;" onclick="closeServerModal()">Скасувати</button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="serverSettingsModal">
+    <div class="modal-box" style="width:480px;max-width:94vw;">
+      <div class="modal-title">Налаштування сервера</div>
+      <div style="display:flex;gap:6px;border-bottom:1px solid var(--border);padding-bottom:8px;">
+        <button class="top-tab active" id="srvTab-general" onclick="switchSrvSettingsTab('general')">⚙️ Загальне</button>
+        <button class="top-tab" id="srvTab-roles" onclick="switchSrvSettingsTab('roles')">🛡️ Ролі та права</button>
+        <button class="top-tab" id="srvTab-members" onclick="switchSrvSettingsTab('members')">👥 Учасники</button>
+      </div>
+
+      <div id="srvPane-general" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="field-label">НАЗВА СЕРВЕРА</div>
+        <input type="text" class="modal-input" id="editServerNameInput">
+        <div class="field-label">КОЛІР БАНЕРА СЕРВЕРА</div>
+        <input type="color" id="editServerBannerInput" value="#5865f2" style="width:100%;height:34px;border:none;border-radius:6px;cursor:pointer;">
+        <input type="file" id="srvIconInput"  style="display:none;" onchange="uploadServerIcon(event)">
+        <button class="upload-btn" onclick="document.getElementById('srvIconInput').click()">🖼️ Завантажити аватарку сервера</button>
+        <div class="field-label">КОД ЗАПРОШЕННЯ</div>
+        <input type="text" class="modal-input" id="editServerCodeReadonly" readonly style="color:#00a8fc;font-weight:700;">
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="call-btn" style="flex:1;margin:0;" onclick="saveServerSettings()">💾 Зберегти</button>
+          <button class="close-btn" style="flex:1;margin:0;background:#da373c;" onclick="deleteCurrentServer()">🗑️ Видалити</button>
+        </div>
+      </div>
+
+      <div id="srvPane-roles" style="display:none;flex-direction:column;gap:8px;">
+        <div class="field-label">СТВОРИТИ НОВУ РОЛЬ</div>
+        <div style="display:flex;gap:6px;">
+          <input type="text" class="modal-input" id="newRoleNameInput" placeholder="Назва (напр. OWNER)" style="flex:1;margin:0;">
+          <input type="color" id="newRoleColorInput" value="#f1c40f" style="width:44px;height:38px;border:none;border-radius:6px;cursor:pointer;">
+        </div>
+        <select id="newRolePermSelect" class="modal-input" style="margin:0;">
+          <option value="basic">🟢 Базовий (тільки писати в чат і заходити в голос)</option>
+          <option value="mod">🔵 Модератор (видалення чужих повідомлень і канали)</option>
+          <option value="admin">👑 Адмін (повні права на сервер, ролі та налаштування)</option>
+        </select>
+        <button class="call-btn" style="margin:0;background:#23a559;" onclick="createServerRole()">➕ Створити роль</button>
+        <div class="field-label" style="margin-top:6px;">ІСНУЮЧІ РОЛІ</div>
+        <div id="serverRolesList" style="display:flex;flex-direction:column;gap:6px;max-height:170px;overflow-y:auto;"></div>
+      </div>
+
+      <div id="srvPane-members" style="display:none;flex-direction:column;gap:8px;max-height:290px;overflow-y:auto;">
+        <div class="field-label">ВИДАЧА РОЛЕЙ УЧАСНИКАМ</div>
+        <div id="serverMembersRolesList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+
+      <button class="close-btn" style="background:#4e5058;margin-top:4px;" onclick="closeServerSettings()">Закрити</button>
+    </div>
+  </div>
+
+
+  <div class="modal-bg" id="channelModal">
+    <div class="modal-box">
+      <div class="modal-title">Налаштування каналу</div>
+      <div class="field-label">ТИП КАНАЛУ</div>
+      <div style="display:flex;gap:8px;">
+        <button class="call-btn" id="typeTextBtn" style="flex:1;margin:0;" onclick="selectChannelType('text')"># Текстовий</button>
+        <button class="call-btn" id="typeVoiceBtn" style="flex:1;margin:0;background:#4e5058;" onclick="selectChannelType('voice')">🔊 Голосовий</button>
+      </div>
+      <div class="field-label">НАЗВА КАНАЛУ</div>
+      <input type="text" class="modal-input" id="newChannelNameInput" placeholder="новий-канал" onkeydown="if(event.key==='Enter') confirmCreateChannel()">
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button class="call-btn" style="flex:1;margin:0;background:#23a559;" onclick="confirmCreateChannel()">Зберегти</button>
+        <button class="close-btn" style="flex:1;margin:0;background:#4e5058;" onclick="closeChannelModal()">Скасувати</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="screenPickerModal">
+    <div class="modal-box" style="width:620px;max-width:92vw;">
+      <div class="modal-title">Виберіть екран або програму для трансляції</div>
+      <div id="screenSourcesGrid" class="sources-grid"></div><div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg-side);border:1px solid var(--border);border-radius:12px;padding:10px 14px;gap:10px;"><div><span style="font-size:11px;font-weight:700;color:var(--text-sub);">ЯКІСТЬ: </span><button id="sqRes720" class="top-tab active" onclick="setStreamPreset('res','720')">720p</button><button id="sqRes1080" class="top-tab" onclick="setStreamPreset('res','1080')">1080p</button></div><div><span style="font-size:11px;font-weight:700;color:var(--text-sub);">FPS: </span><button id="sqFps30" class="top-tab active" onclick="setStreamPreset('fps','30')">30 FPS</button><button id="sqFps60" class="top-tab" onclick="setStreamPreset('fps','60')">60 FPS 🚀</button></div></div>
+      <button class="close-btn" style="background:#4e5058;" onclick="closeScreenPicker()">Скасувати</button>
+    </div>
+  </div>
+
+  <div id="clipsBotPlayerBox" style="display:none;position:fixed;bottom:76px;left:335px;width:270px;background:var(--bg-side);border:1px solid #23a559;border-radius:12px;padding:10px;z-index:4500;box-shadow:0 10px 28px rgba(0,0,0,0.6);"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><span style="font-size:12px;font-weight:800;color:#23a559;">🎵 ClipsBot грає</span><div style="display:flex;gap:4px;"><button class="mini-btn" style="width:24px;height:24px;font-size:11px;" onclick="botSkipTrack()" title="Наступний">⏭️</button><button class="mini-btn" style="width:24px;height:24px;font-size:11px;color:#da373c;" onclick="botStopAll()" title="Вигнати бота">⏹️</button></div></div><div id="botNowTitle" style="font-size:12px;font-weight:600;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Трек</div><audio id="clipsBotAudio" controls autoplay style="width:100%;height:34px;margin-top:4px;"></audio></div>
+    <div class="modal-bg" id="botsModal" onclick="if(event.target===this) closeBotsModal()">
+    <div class="modal-box" style="width:540px;max-width:94vw;max-height:88vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="modal-title" style="margin:0;">🤖 Каталог та майстерня ботів Clipscord</div>
+        <button class="mini-btn" onclick="closeBotsModal()">✕</button>
+      </div>
+      <div style="font-size:12px;color:var(--text-sub);">Додайте бота на сервер, щоб активувати його команди та бачити у списку учасників з біркою <span class="bot-tag-badge">BOT</span>.</div>
+      <div style="display:flex;align-items:center;gap:8px;background:var(--bg-side);border:1px solid var(--border);padding:10px 12px;border-radius:10px;">
+        <span style="font-size:12px;font-weight:700;white-space:nowrap;">Оберіть сервер:</span>
+        <select id="botTargetServerSelect" class="modern-select" style="flex:1;" onchange="renderBotsCatalog()"></select>
+      </div>
+      <div id="botsCatalogList" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div style="border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+                <div class="field-label" style="margin:0;">✨ СТВОРИТИ НОВОГО БОТА</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="customBotTypeSelect" class="modern-select" style="flex:1;min-width:150px;" onchange="toggleBotTypeFields()">
+            <option value="music">🎵 Музичний бот (у войс)</option>
+            <option value="chat">💬 Чат-бот (текстовий)</option>
+          </select>
+          <input type="text" id="customBotNameInput" class="modal-input" style="flex:2;min-width:150px;margin:0;" placeholder="Ім'я бота (напр. ВАЛЄРА МУЗИКАНТ)">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="customBotCmdInput" class="modal-input" style="flex:1;min-width:120px;margin:0;" placeholder="Префікс музики (напр. v!)">
+          <input type="text" id="customBotReplyInput" class="modal-input" style="flex:2;min-width:160px;margin:0;display:none;" placeholder="Відповідь бота в чаті на команду...">
+        </div>
+        <button class="call-btn" style="margin:0;background:#23a559;" onclick="createCustomServerBot()">➕ Створити та додати на сервер</button>
+      </div>
+    </div>
+  </div>
+  <div id="remoteMediaContainer" style="display:none;"></div>
+  <script src="v55-mobile-compat.js"></script>
+  <script src="auth.js"></script>
+  <script src="voice.js"></script>
+  <script src="app.js"></script><script src="v4-engine.js"></script>
+ 
+  
+  <div id="imageLightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9999;align-items:center;justify-content:center;flex-direction:column;user-select:none;" onclick="if(event.target===this) closeImageLightbox()">
+    <div style="position:fixed;top:16px;right:20px;display:flex;gap:8px;z-index:10000;">
+      <button onclick="zoomLightbox(0.25)" class="mini-btn" style="font-size:15px;padding:6px 12px;">➕</button>
+      <button onclick="zoomLightbox(-0.25)" class="mini-btn" style="font-size:15px;padding:6px 12px;">➖</button>
+      <button onclick="resetLightboxZoom()" class="mini-btn" style="font-size:12px;padding:6px 12px;">100%</button>
+      <button onclick="closeImageLightbox()" class="mini-btn" style="background:#da373c;color:#fff;font-size:14px;padding:6px 12px;">✕</button>
+    </div>
+    <img id="lightboxImg" src="" draggable="false" style="max-width:90vw;max-height:85vh;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,0.7);transition:transform 0.12s ease;cursor:grab;">
+    <div style="position:fixed;bottom:14px;color:rgba(255,255,255,0.65);font-size:12px;">Коліщатко миші — зближення • Перетягування мишею • ESC — закрити</div>
+  </div>
+<script src="perf-fix.js"></script><script src="bot-fix.js"></script><script src="v5-profile.js"></script><script src="v5-server-menu.js"></script><script src="v6-account.js"></script><script src="v6-msg-bar.js"></script><script src="v7-discord.js"></script><script src="v8-core.js"></script><script src="v9-features.js"></script><script src="v10-poll-scroll-fix.js"></script><script src="v10-owner-turbo.js"></script><script src="v11-wt-fix.js"></script><script src="v12-pro.js"></script><script src="v13-gif.js"></script><script src="v14-bot-player.js"></script><script src="v15-full-music.js"></script><script src="v16-toolkit.js"></script><script src="v17-discord-native.js"></script><script src="v18-discord-ux.js"></script><script src="v19-discord-media.js"></script><script src="v20-force-update.js"></script><script src="v22-phone.js"></script><script src="v23-hq-images.js"></script><script src="v24-reg-required.js"></script><script src="v25-mini-pack.js"></script><script src="v26-dedupe-ui.js"></script><script src="v28-winter.js"></script>
+<script src="v29-xmas-avatars.js"></script>
+<script src="v30-splash-fx.js"></script>
+<script src="v31-winter-fx.js"></script>
+<script src="v32-donate-tiers.js"></script>
+<script src="v33-bot-guard.js"></script>
+<script src="v34-xmas-fun.js"></script>
+<script src="v35-winter-tweaks.js"></script>
+<script src="v36-core-fixes.js"></script>
+<script src="v37-realtime-sync.js"></script>
+<script src="v38-welcome-hello.js"></script>
+<script src="v39-media-cropper.js"></script>
+<script src="v46-shop-economy.js"></script>
+<script src="v47-voice-msg-ui.js"></script>
+<script src="v48-reaction-limit.js"></script>
+<script src="v49-auto-donate.js"></script>
+<script src="v50-voice-server-badge.js"></script>
+<script src="v51-server-tags.js"></script>
+<script src="v52-global-profile-sync.js"></script>
+<script src="v53-voice-list-polish.js"></script>
+<script src="v54-electron-prompt.js"></script>
+<script src="v56-mobile-shell.js"></script>
+</body> 
+</html>
+

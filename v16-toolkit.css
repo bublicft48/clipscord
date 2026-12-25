@@ -1,0 +1,8 @@
+.v16-quote {
+  display: block; border-left: 3px solid #5865f2; padding: 2px 8px;
+  margin: 2px 0; color: #b5bac1; background: rgba(88,101,242,0.08);
+  border-radius: 0 6px 6px 0;
+}
+body.v16-focus-mode .servers-sidebar,
+body.v16-focus-mode .channels-sidebar,
+body.v16-focus-mode #membersSidebar { display: none !important; }

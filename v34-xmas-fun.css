@@ -1,0 +1,71 @@
+#v34Countdown {
+  display: none;
+  margin-left: auto;
+  margin-right: 10px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #fef9c3;
+  background: linear-gradient(90deg, rgba(153, 27, 27, 0.85), rgba(6, 95, 70, 0.85));
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.22);
+}
+body.v28-winter #v34Countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+body.v28-winter #v28TreeBadge {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+body.v28-winter #v28TreeBadge:hover {
+  transform: scale(1.16) rotate(-4deg) !important;
+}
+body.v28-winter #chatInput:focus {
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.38) !important;
+}
+.v34-trail {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9982;
+  animation: v34Fade 0.55s ease-out forwards;
+}
+@keyframes v34Fade {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: translateY(12px) scale(0.2); }
+}
+.v34-confetti {
+  position: fixed;
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 9997;
+  animation: v34Pop 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes v34Pop {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.7) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--cx), var(--cy)) scale(1.15) rotate(var(--cr)); }
+}
+body.v28-winter,
+body.v28-winter * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2 L19 11 L11.5 13 L9 20.5 Z' fill='%23dc2626' stroke='%23f8fafc' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='3.5' cy='2.5' r='1.8' fill='%23facc15'/%3E%3C/svg%3E") 2 2, auto;
+}
+body.v28-winter button,
+body.v28-winter a,
+body.v28-winter [role="button"],
+body.v28-winter .channel-item,
+body.v28-winter .dm-item {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2 L19 11 L11.5 13 L9 20.5 Z' fill='%23facc15' stroke='%23991b1b' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, pointer !important;
+}
+body.v28-winter input,
+body.v28-winter textarea {
+  cursor: text !important;
+}

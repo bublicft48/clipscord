@@ -1,0 +1,49 @@
+.main-area > .top-bar {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  height: 52px !important;
+  padding: 0 16px !important;
+  gap: 10px !important;
+  flex-shrink: 0 !important;
+}
+#dmCallActions {
+  position: static !important;
+  transform: none !important;
+  margin-left: auto !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+#connBadge {
+  margin-left: 0 !important;
+  flex-shrink: 0 !important;
+}
+.msg-item { position: relative !important; }
+.msg-item .msg-actions {
+  display: none !important;
+  position: absolute !important;
+  top: -14px !important;
+  right: 10px !important;
+  z-index: 30 !important;
+  align-items: center !important;
+  gap: 3px !important;
+  padding: 4px 6px !important;
+  border-radius: 10px !important;
+  background: #1b1d24 !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.5) !important;
+}
+.msg-item:hover .msg-actions { display: inline-flex !important; }
+.v6-act-group { display: inline-flex; align-items: center; gap: 2px; }
+.v6-act-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.14); margin: 0 5px; }
+.msg-actions .v6-act-btn {
+  width: 28px; height: 28px; border: none; border-radius: 7px; background: transparent;
+  color: #b5bac1; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 15px; padding: 0;
+}
+.msg-actions .v6-act-btn:hover { background: rgba(255,255,255,0.09); color: #fff; }
+.msg-actions .v6-act-btn.danger:hover { background: rgba(218,55,60,0.22); color: #f87171; }

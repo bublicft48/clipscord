@@ -1,0 +1,21 @@
+#v20ForceModal {
+  display: none; position: fixed; inset: 0; z-index: 99999;
+  background: rgba(12, 13, 18, 0.98);
+  align-items: center; justify-content: center; padding: 20px;
+}
+.v20-card {
+  width: 430px; max-width: 94vw; background: #1e1f26;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 18px;
+  padding: 26px 24px; text-align: center; color: #f2f3f5;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.75);
+  display: flex; flex-direction: column; gap: 12px; align-items: center;
+}
+.v20-ver-pill {
+  font-size: 12px; font-weight: 700; color: #c9cdfb;
+  background: rgba(88,101,242,0.2); padding: 4px 12px; border-radius: 99px;
+}
+.v20-btn {
+  width: 100%; padding: 11px 16px; border: none; border-radius: 10px;
+  background: #5865f2; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.v20-btn:hover { filter: brightness(1.08); }

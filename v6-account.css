@@ -1,0 +1,23 @@
+#v6AccPanel { display:flex; flex-direction:column; gap:26px; margin-top:4px; }
+.v6-sec-title { font-size:19px; font-weight:700; color:#f2f3f5; margin:0 0 8px 0; }
+.v6-list { border-top:1px solid rgba(255,255,255,0.07); }
+.v6-row {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:15px 4px; border-bottom:1px solid rgba(255,255,255,0.07); font-size:14px;
+}
+.v6-label { color:#f2f3f5; font-weight:500; }
+.v6-right { display:flex; align-items:center; gap:12px; color:#b5bac1; font-size:13.5px; }
+.v6-link { color:#58a6ff; cursor:pointer; font-weight:500; }
+.v6-link:hover { text-decoration:underline; }
+.v6-edit-btn {
+  background:#2b2d34; border:1px solid rgba(255,255,255,0.08); color:#f2f3f5;
+  border-radius:8px; padding:6px 13px; font-size:12.5px; font-weight:600; cursor:pointer;
+}
+.v6-edit-btn:hover { background:#3a3d47; }
+.v6-row-click { cursor:pointer; }
+.v6-row-click:hover { background:rgba(255,255,255,0.025); }
+.v6-inline-edit {
+  display:none; gap:8px; padding:10px 4px 12px; border-bottom:1px solid rgba(255,255,255,0.07);
+  flex-wrap:wrap; align-items:center;
+}
+.v6-inline-edit input { flex:1; min-width:180px; margin:0 !important; }

@@ -1,0 +1,35 @@
+#v5ProfilePop { display:none; position:fixed; bottom:68px; left:12px; width:300px; z-index:9600; background:rgba(20,21,27,0.88); border:1px solid rgba(255,255,255,0.12); border-radius:18px; overflow:hidden; box-shadow:0 22px 54px rgba(0,0,0,0.72); color:#f3f4f6; }
+.v5-pop-banner { height:84px; background:#5865f2; }
+.v5-pop-head { display:flex; align-items:flex-end; gap:10px; padding:0 14px; margin-top:-36px; }
+.v5-pop-ava { width:70px; height:70px; border-radius:50%; background:#2b2d34; border:4px solid #14151b; overflow:hidden; display:flex; align-items:center; justify-content:center; font-size:25px; font-weight:800; flex-shrink:0; }
+.v5-pop-ava img { width:100%; height:100%; object-fit:cover; }
+.v5-pop-note { flex:1; background:rgba(34,36,46,0.92); border:1px solid rgba(255,255,255,0.09); border-radius:12px; padding:7px 10px; font-size:11.5px; color:#d1d5db; }
+.v5-pop-body { padding:12px 14px 14px; display:flex; flex-direction:column; gap:10px; }
+.v5-pop-group { background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.07); border-radius:12px; overflow:hidden; }
+.v5-pop-row { padding:10px 12px; font-size:13px; font-weight:600; cursor:pointer; display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.05); }
+.v5-pop-row:last-child { border-bottom:none; }
+.v5-pop-row:hover { background:rgba(255,255,255,0.07); }
+.v5-sec-card { background:rgba(255,255,255,0.035); border:1px solid rgba(255,255,255,0.09); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+.v5-sec-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.v5-sec-row input { flex:1; min-width:160px; margin:0 !important; }
+.v5-sec-pill { font-size:11px; font-weight:700; padding:2px 8px; border-radius:99px; background:rgba(35,165,89,0.18); color:#4ade80; }
+.user-panel #displayName .boost-badge-pill { display: none !important; }
+.boost-badge-pill,
+.boost-badge-pill.turbo {
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  background-clip: border-box !important;
+  -webkit-background-clip: border-box !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1.2 !important;
+}
+.user-panel #displayName .boost-badge-pill,
+.card-label .boost-badge-pill {
+  display: none !important;
+}
+.user-panel #displayName {
+  text-overflow: clip !important;
+}

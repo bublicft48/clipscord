@@ -1,0 +1,29 @@
+.v9-spoiler {
+  background: #111216; color: transparent; border-radius: 5px; padding: 0 5px;
+  cursor: pointer; transition: background 0.14s, color 0.14s;
+}
+.v9-spoiler.revealed { background: rgba(255,255,255,0.1); color: inherit; }
+.v9-inline-code {
+  background: #14151a; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 5px; padding: 1px 5px; font-family: Consolas, monospace; font-size: 12.5px;
+}
+#v9SlashMenu {
+  display: none; position: absolute; bottom: 64px; left: 18px; width: 310px; z-index: 88;
+  background: #1b1d24; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;
+  padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,0.6); flex-direction: column; gap: 3px;
+}
+.v9-slash-row {
+  padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 12.5px;
+  display: flex; justify-content: space-between; gap: 8px; color: #f2f3f5;
+}
+.v9-slash-row:hover { background: #5865f2; color: #fff; }
+.v9-slash-row span { color: #9ca3af; font-size: 11px; }
+.v9-slash-row:hover span { color: #e5e7eb; }
+#v9SavedModal {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 9700;
+  align-items: center; justify-content: center;
+}
+body.v9-streamer-mode .msg-author,
+body.v9-streamer-mode #displayName,
+body.v9-streamer-mode #editServerCodeReadonly,
+body.v9-streamer-mode .v6-right span:first-child { color: transparent !important; text-shadow: 0 0 9px rgba(255,255,255,0.65); }

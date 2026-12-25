@@ -1,0 +1,32 @@
+#chatScreen { position: relative !important; overflow-x: hidden !important; }
+#v25FindBar {
+  display: none; align-items: center; gap: 6px; padding: 6px 12px;
+  width: 100%; max-width: 100%; box-sizing: border-box; overflow: hidden;
+  background: #171820; border-bottom: 1px solid rgba(255,255,255,0.08); flex-shrink: 0;
+}
+#v25FindInp {
+  flex: 1 1 auto; min-width: 0; max-width: 100%; box-sizing: border-box;
+  background: #101117; color: #f2f3f5; border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 7px; padding: 5px 9px; font-size: 12px; outline: none;
+}
+#v25FindCount { font-size: 11px; color: #9ca3af; white-space: nowrap; flex-shrink: 0; }
+#v25JumpDown {
+  display: none; position: absolute; right: 16px; bottom: 76px; z-index: 90;
+  max-width: calc(100% - 32px); box-sizing: border-box; white-space: nowrap;
+  background: #232530; color: #f2f3f5; border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 99px; padding: 6px 12px; font-size: 12px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+#v25JumpDown:hover { background: #5865f2; border-color: #5865f2; }
+#v25VoiceTimer {
+  display: none; font-size: 10.5px; font-weight: 700; color: #4ade80;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#v25Toast {
+  display: none; position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  max-width: calc(100vw - 24px); box-sizing: border-box; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; z-index: 9960; background: #1e2029; color: #4ade80;
+  border: 1px solid rgba(74,222,128,0.32); padding: 7px 14px; border-radius: 99px;
+  font-size: 12px; font-weight: 600;
+}
+#messagesList .msg-item.v25-own { border-left: 2px solid rgba(88,101,242,0.55); box-sizing: border-box; }

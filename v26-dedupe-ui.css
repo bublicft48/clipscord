@@ -1,0 +1,14 @@
+#v25JumpDown {
+  bottom: 84px !important; right: 16px !important;
+  max-width: calc(100% - 32px) !important; z-index: 88 !important;
+}
+.v26-dup-hidden { display: none !important; }
+#v12FilterBar, #v25FindBar, #v18TypingBar {
+  width: 100% !important; max-width: 100% !important;
+  box-sizing: border-box !important; overflow: hidden !important;
+}
+#v12Pop, #v17PinsPop, #gifPicker {
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100vh - 96px) !important;
+  box-sizing: border-box !important;
+}

@@ -1,0 +1,24 @@
+.v17-mention {
+  background: rgba(88,101,242,0.24); color: #c9cdfb; border-radius: 4px;
+  padding: 0 4px; font-weight: 600; cursor: pointer;
+}
+.v17-mention:hover { background: #5865f2; color: #fff; }
+.msg-item.v17-mentioned {
+  background: rgba(240,178,50,0.09) !important;
+  border-left: 2px solid #f0b232;
+}
+#v17MentionPop {
+  display: none; position: absolute; bottom: 64px; left: 18px; width: 250px; z-index: 90;
+  background: #1b1d24; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+  padding: 5px; box-shadow: 0 12px 28px rgba(0,0,0,0.6); flex-direction: column; gap: 2px;
+}
+.v17-mp-row {
+  padding: 6px 9px; border-radius: 7px; font-size: 12.5px; color: #f2f3f5; cursor: pointer;
+}
+.v17-mp-row:hover { background: #5865f2; color: #fff; }
+#v17PinsPop {
+  display: none; position: fixed; top: 56px; right: 24px; width: 340px; max-width: 92vw;
+  max-height: 360px; overflow-y: auto; z-index: 9720; background: #1b1d24;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px;
+  box-shadow: 0 16px 38px rgba(0,0,0,0.68); flex-direction: column; gap: 8px;
+}

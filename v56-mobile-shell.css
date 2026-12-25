@@ -1,0 +1,215 @@
+#v56MobMenuBtn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 9px;
+  background: #2b2d31;
+  color: #f2f3f5;
+  font-size: 18px;
+  font-weight: 800;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+#v56MobBackdrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.62);
+  z-index: 8800;
+}
+#v56MobBackdrop.open {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  html, body {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    -webkit-text-size-adjust: 100%;
+  }
+  #appShell {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    box-sizing: border-box !important;
+  }
+  #v56MobMenuBtn {
+    display: inline-flex !important;
+  }
+  .servers-bar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 68px !important;
+    z-index: 9002 !important;
+    transform: translateX(-330px);
+    -webkit-transform: translateX(-330px);
+    transition: transform 0.26s ease !important;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 68px !important;
+    width: calc(100vw - 92px) !important;
+    max-width: 268px !important;
+    z-index: 9001 !important;
+    transform: translateX(-360px);
+    -webkit-transform: translateX(-360px);
+    transition: transform 0.26s ease !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+  body.v56-drawer-open .servers-bar,
+  body.v56-drawer-open .sidebar {
+    transform: translateX(0) !important;
+    -webkit-transform: translateX(0) !important;
+  }
+  .main-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+  }
+  .top-bar {
+    padding: 0 8px !important;
+    gap: 6px !important;
+    min-height: 48px !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #topTitle {
+    max-width: 145px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 14px !important;
+  }
+  .top-tabs {
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+  }
+  .top-tab {
+    padding: 5px 8px !important;
+    font-size: 11.5px !important;
+    white-space: nowrap !important;
+  }
+  #membersSidebar {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: min(270px, 82vw) !important;
+    z-index: 9003 !important;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.65) !important;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+  }
+  #membersSidebar.mob-members-open {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #settingsOverlay {
+    flex-direction: column !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    z-index: 9500 !important;
+  }
+  #settingsOverlay .settings-nav {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: 118px !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 8px !important;
+    gap: 6px !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.12) !important;
+    -webkit-overflow-scrolling: touch;
+    flex-shrink: 0 !important;
+  }
+  #settingsOverlay .settings-nav .category,
+  #settingsOverlay .settings-nav .server-divider {
+    display: none !important;
+  }
+  #settingsOverlay .settings-nav .channel {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    padding: 7px 10px !important;
+  }
+  #settingsOverlay .settings-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 !important;
+    padding: 46px 14px 24px 14px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box !important;
+  }
+  #settingsOverlay .esc-btn {
+    position: fixed !important;
+    top: calc(8px + env(safe-area-inset-top, 0px)) !important;
+    right: 10px !important;
+    z-index: 9600 !important;
+    background: #da373c !important;
+    color: #fff !important;
+    border-radius: 9px !important;
+    padding: 6px 10px !important;
+  }
+  .modal-box, #v46ShopCard, #v46TopupCard, #v49CoinCard {
+    width: 94vw !important;
+    max-width: 94vw !important;
+    max-height: 86vh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box !important;
+  }
+  #clipsBotPlayerBox {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 64px !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  #gifPicker {
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+  }
+  .controls {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 8px !important;
+  }
+  .ctrl-btn {
+    width: 42px !important;
+    height: 42px !important;
+  }
+  .cards {
+    grid-template-columns: 1fr !important;
+  }
+  .boost-tier-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .v47-vm {
+    min-width: 215px !important;
+    max-width: 82vw !important;
+  }
+}

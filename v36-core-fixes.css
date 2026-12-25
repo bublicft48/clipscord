@@ -1,0 +1,48 @@
+.user-volume-slider, input[type="range"][data-uid], [class*="vol-slider"], [class*="volume-slider"] {
+  display: none !important;
+}
+#v36CtxMenu {
+  position: fixed;
+  z-index: 100000;
+  min-width: 220px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #11131a;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  color: #f1f5f9;
+  font-size: 13px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+#v36CtxMenu button {
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 10px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
+  font-weight: 600;
+  cursor: pointer;
+}
+#v36CtxMenu button:hover { background: rgba(88, 101, 242, 0.35); }
+#v36WtBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(15, 23, 42, 0.94);
+  border-bottom: 1px solid rgba(250, 204, 21, 0.35);
+  color: #fef9c3;
+  font-size: 12px;
+  font-weight: 700;
+}
+#v36WtShield {
+  position: absolute;
+  inset: 34px 0 0 0;
+  z-index: 40;
+  background: transparent;
+  cursor: not-allowed;
+}
