@@ -520,24 +520,39 @@
 <script data-mob-defer="v53-voice-list-polish.js"></script>
 <script data-mob-defer="v54-electron-prompt.js"></script>
 <script data-mob-defer="v56-mobile-shell.js"></script>
-<script type="module" src="v57-firebase-web.mjs"></script>
-  <script>
-    (function(){
-      var origWrite = document.write;
-      window.__loadClipscordScripts = function(){
-        if (window.__scriptsLoaded) return;
-        window.__scriptsLoaded = true;
-        var list = ["auth.js","app.js","voice.js"];
-        document.querySelectorAll('script[data-mob-defer]').forEach(function(s){
-          var n = document.createElement('script');
-          n.async = false; n.src = s.getAttribute('data-mob-defer');
-          document.body.appendChild(n);
-        });
-      };
-      window.addEventListener('fb-web-ready', window.__loadClipscordScripts);
-      setTimeout(window.__loadClipscordScripts, 2500);
-    })();
+<script>
+    window.addEventListener('error', function (e) {
+      var box = document.getElementById('v57ErrBox');
+      if (!box) {
+        box = document.createElement('div');
+        box.id = 'v57ErrBox';
+        box.style.cssText = 'position:fixed;left:10px;right:10px;bottom:10px;z-index:999999;background:#7f1d1d;color:#fecaca;padding:10px;border-radius:8px;font-size:12px;font-family:monospace;white-space:pre-wrap;';
+        document.body.appendChild(box);
+      }
+      box.textContent += (e.message || 'Script error') + '\n';
+    });
   </script>
-</body> 
-</html>
+  <script type="module">
+    const base = 'https://gstatic.com' + '/firebasejs/10.12.2/';
+    const [appMod, authMod, dbMod] = await Promise.all([
+      import(base + 'firebase-app.js'),
+      import(base + 'firebase-auth.js'),
+      import(base + 'firebase-database.js')
+    ]);
+    window.__FB_WEB__ = Object.assign({}, appMod, authMod, dbMod);
 
+    const tags = Array.from(document.querySelectorAll('script[data-mob-defer]'));
+    for (const tag of tags) {
+      await new Promise((resolve) => {
+        const s = document.createElement('script');
+        s.src = tag.getAttribute('data-mob-defer');
+        s.onload = resolve;
+        s.onerror = resolve;
+        document.body.appendChild(s);
+      });
+    }
+    document.dispatchEvent(new Event('DOMContentLoaded'));
+    window.dispatchEvent(new Event('load'));
+  </script>
+</body>
+</html>
